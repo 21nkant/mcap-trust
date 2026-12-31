@@ -234,7 +234,8 @@ export default function App() {
       </Suspense>
       <div className="scanlines" />
 
-      <div className="pointer-events-none relative flex min-h-0 flex-1 flex-col gap-2.5 p-3 lg:p-4">
+      {/* isolate: the caption's scrim sits behind the panels but in front of the 3D picture */}
+      <div className="pointer-events-none relative isolate flex min-h-0 flex-1 flex-col gap-2.5 p-3 lg:p-4">
         <header className="flex flex-wrap items-center gap-x-3 gap-y-2 [&>*]:pointer-events-auto">
           <h1 className="font-display text-xl font-extrabold">mcap-trust</h1>
           {shown.sample ? (

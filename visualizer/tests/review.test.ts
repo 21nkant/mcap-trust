@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { step, transport } from '../src/lib/clock.ts';
-import { fit } from '../src/lib/fit.ts';
+import { fit, inside } from '../src/lib/fit.ts';
 import { brackets, defaultAnchor, frozenViews, lanes, laneWindow, sharedEvents, spanOf, statusOf, tape, tfEdges, tolerance, verdictOf, verdictRows } from '../src/lib/model.ts';
 import { parseReport, type ComparisonRow, type CrcTally, type EventRow, type Finding, type Report } from '../src/lib/schema.ts';
 import { chapterAt, flag, keyAction } from '../src/lib/sequence.ts';
@@ -251,4 +251,13 @@ test('keyboard shortcuts', () => {
   assert.deepEqual(key('6'), { do: 'view', index: 5 });
   assert.equal(key('2', {}, demo), null);
   assert.deepEqual(key('Escape', {}, demo), { do: 'leave' });
+});
+
+test('a 3D label never reaches past its area into the caption', () => {
+  assert.equal(inside(300, 20, 50, 560), 300, 'untouched where it fits');
+  for (const y of [40, 55, 545, 560, 570]) {
+    const c = inside(y, 20, 50, 560);
+    assert.ok(c - 20 >= 50 && c + 20 <= 560, `${y} -> ${c}`);
+  }
+  assert.equal(inside(100, 40, 50, 100), 60, 'too tall to fit: still clear of the caption');
 });

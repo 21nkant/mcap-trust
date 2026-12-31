@@ -15,3 +15,6 @@ export function fit(s: string, max: number, measure: (s: string) => number): str
   }
   return `${s.slice(0, lo)}…`;
 }
+
+/** Moves the centre of a box so that it stays between `from` and `to`. One that cannot fit keeps its far edge inside. */
+export const inside = (center: number, half: number, from: number, to: number) => Math.min(to - half, Math.max(from + half, center));

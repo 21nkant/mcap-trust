@@ -9,6 +9,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { frameVersion, invalidate, onFrame, reducedMotion, transport } from '../lib/clock.ts';
+import { inside } from '../lib/fit.ts';
 import { lanes } from '../lib/model.ts';
 import { lidarLanes, signalAt, swing, type Signal } from '../lib/story.ts';
 import { disposeTree, glow, K, rand, type Label, type LabelOptions, type SetFrame, type Shot, type Stagehand, type StageSet } from './kit.ts';
@@ -296,9 +297,10 @@ export class Engine {
       if (!on) continue;
       if (!pin.w) [pin.w, pin.h] = [pin.el.offsetWidth, pin.el.offsetHeight];
       const half = Math.min(pin.w, w) / 2;
-      const cx = Math.min(x + w - half, Math.max(x + half, px));
+      const cx = inside(px, half, x, x + w);
       // Earlier labels keep their place; a later one that would cover them moves up.
-      let cy = Math.max(y + pin.h / 2, py);
+      // None may leave the gap: the caption and the panels are right below it.
+      let cy = inside(py, pin.h / 2, y, y + h);
       for (let tries = 0; tries < 6; tries++) {
         const hit = taken.find((b) => Math.abs(b[0] - cx) < b[2] + half + 4 && Math.abs(b[1] - cy) < b[3] + pin.h / 2 + 3);
         if (!hit) break;

@@ -209,7 +209,7 @@
     transform: scale(1.12);
   }
 }
-/* Keeps the demo caption readable over bright reflections. */
+/* Keeps the demo caption readable over bright reflections. Needs an isolated ancestor, or it falls behind the 3D canvas. */
 .scrim {
   position: relative;
 }

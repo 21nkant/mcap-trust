@@ -1,0 +1,103 @@
+# mcap-trust recording contract and regression budget.
+# Try it:  python tools/synth.py clean clean.mcap
+#          mcap-trust audit clean.mcap --config examples/trust.toml
+version = 1
+
+[recording]
+min_duration = "15s"
+# end_event = "stopped"    # fail the audit unless this event was recorded. Leave it off if never
+                           # stopping is a behavior you want `diff` to report as a regression.
+
+[topics."/scan"]
+required = true
+type = "sensor_msgs/msg/LaserScan"
+min_hz = 9
+max_gap = "300ms"
+stale_after = "2s"
+
+[topics."/camera/image_raw"]
+required = true
+min_hz = 9
+stale_after = "2s"
+
+[topics."/tf_static"]
+required = true
+required_edges = [["base_link", "laser"]]
+# role = "tf_static"       # only needed if the topic is neither named tf_static nor transient_local
+
+# Other per-topic keys: max_tail_gap, stale = "off" | "warn" | "error", stale_min_samples (10),
+# motion_source = "/odom" (which odometry says whether this sensor moved; default: closest namespace)
+
+# [motion]                 # above either limit, the robot counts as moving
+# min_linear = 0.05        # m/s
+# min_angular = 0.05       # rad/s
+
+[timing]
+max_step = "100ms"
+max_backward = "50ms"
+
+[[timing.sensor_pairs]]
+topics = ["/scan", "/camera/image_raw"]
+max_skew = "50ms"
+
+[[timing.tf]]
+scan = "/scan"
+edge = ["odom", "base_link"]
+max_lag = "40ms"
+# tf_topic = "/tf"         # default: the closest TF topic that carries this edge
+# lookahead = "1s"         # how long a scan may wait for a newer transform
+# max_bracket = "1s"       # transforms further apart than this are not interpolated
+
+# Add this table for simulation runs. Its presence makes the check mandatory.
+# [clock]
+# min_rtf = 0.90
+# sustain = "10s"
+# max_pause = "1s"
+# topic = "/clock"         # needed only if several clock topics are recorded
+# reference = "auto"       # "log_time" or "publish_time" if you know it is independent of the simulation
+
+[diff]
+time_base = "log"          # "sim" measures event times on the simulation clock
+# max_dropped_samples = 0  # unusable samples (NaN, undecodable, too late) a signal may have and still be compared
+
+[events.motion_start]
+topic = "/odom"
+field = "twist.twist.linear.x"
+trigger = "above"
+threshold = 0.1
+sustain = "200ms"
+
+[events.brake]
+topic = "/emergency_brake"
+field = "data"
+trigger = "rising_edge"
+
+[events.stopped]
+topic = "/odom"
+field = "twist.twist.linear.x"
+trigger = "abs_below"
+threshold = 0.02
+sustain = "500ms"
+after = "brake"            # without this it would fire before the robot ever moved
+
+[[durations]]
+name = "time_to_stop"
+from = "brake"
+to = "stopped"
+tolerance = { abs = "150ms", rel = 0.10, direction = "increase" }
+
+[[metrics]]
+name = "peak_speed"
+topic = "/odom"
+field = "twist.twist.linear.x"
+reduce = "max_abs"
+window = { event = "motion_start", from = "-1s", to = "5s" }
+tolerance = { abs = 0.05, rel = 0.05 }
+
+[[metrics]]
+name = "peak_yaw_rate"
+topic = "/odom"
+field = "twist.twist.angular.z"
+reduce = "max_abs"
+window = { event = "motion_start", from = "0s", to = "5s" }
+tolerance = { abs = 0.05, rel = 0.10, direction = "increase" }

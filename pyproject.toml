@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcap-trust"
+version = "0.1.0"
+description = "Recording-trust checks and event-aligned regression diffs for ROS 2 MCAP files. No ROS install, bounded memory, CI exit codes."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "mcap-trust contributors" }]
+keywords = ["ros2", "mcap", "rosbag2", "robotics", "ci", "regression-testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["zstandard>=0.23", "lz4>=4.3", "xxhash>=3.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3.6", "psutil>=5.9", "mcap>=1.2", "mcap-ros2-support>=0.5"]
+
+[project.scripts]
+mcap-trust = "mcap_trust.cli:entrypoint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+src = ["src", "tools", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP", "SIM"]
+ignore = ["SIM108", "SIM105"]
+per-file-ignores = { "tests/test_cli.py" = ["E501"] }

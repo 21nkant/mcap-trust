@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.0",
+  "tool": {
+    "name": "mcap-trust",
+    "version": "0.1.0"
+  },
+  "command": "audit",
+  "verdict": "pass",
+  "exit_code": 0,
+  "strict": false,
+  "config_fingerprint": "sha256:8064d3237423d095",
+  "recordings": {
+    "recording": {
+      "path": "warehouse_loop_0412.mcap",
+      "size_bytes": 350517815,
+      "start_ns": "1760000000002006153",
+      "end_ns": "1760000059992605806",
+      "duration_ns": "59990599653",
+      "messages": 16201,
+      "integrity": {
+        "structure": "valid",
+        "index": "indexed",
+        "index_matches_chunks": true,
+        "crc": {
+          "chunk": {
+            "state": "valid",
+            "valid": 151,
+            "corrupt": 0,
+            "unverified": 0
+          },
+          "attachment": {
+            "state": "absent",
+            "valid": 0,
+            "corrupt": 0,
+            "unverified": 0
+          },
+          "data_section": {
+            "state": "unverified",
+            "valid": 0,
+            "corrupt": 0,
+            "unverified": 1
+          },
+          "summary": {
+            "state": "valid",
+            "valid": 1,
+            "corrupt": 0,
+            "unverified": 0
+          }
+        },
+        "data_section_complete": true,
+        "last_valid_offset": 350517815,
+        "last_valid_log_time_ns": "1760000059992605806",
+        "chunks": 151
+      },
+      "coverage": {
+        "complete": true,
+        "structure_complete": true,
+        "content_complete": true,
+        "skipped_by_limits": 0,
+        "damaged_records": 0,
+        "undecodable_messages": 0,
+        "orphan_messages": 0,
+        "topics_total": 10,
+        "topics_omitted": 0
+      },
+      "topics": [
+        {
+          "topic": "/camera/compressed",
+          "type": "sensor_msgs/CompressedImage",
+          "messages": 600,
+          "bytes": 144000,
+          "rate_hz": 10.0,
+          "max_gap_ns": "100913204",
+          "first_ns": "1760000000002649345",
+          "last_ns": "1760000059902324147",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/camera/image_raw",
+          "type": "sensor_msgs/Image",
+          "messages": 600,
+          "bytes": 552991200,
+          "rate_hz": 10.0,
+          "max_gap_ns": "100942063",
+          "first_ns": "1760000000002301138",
+          "last_ns": "1760000059902819420",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/cmd_vel",
+          "type": "geometry_msgs/Twist",
+          "messages": 600,
+          "bytes": 31200,
+          "rate_hz": 10.0,
+          "max_gap_ns": "100947974",
+          "first_ns": "1760000000002760868",
+          "last_ns": "1760000059902847381",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/emergency_brake",
+          "type": "std_msgs/Bool",
+          "messages": 1200,
+          "bytes": 6000,
+          "rate_hz": 20.0,
+          "max_gap_ns": "50916274",
+          "first_ns": "1760000000002469856",
+          "last_ns": "1760000059952435289",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/imu",
+          "type": "sensor_msgs/Imu",
+          "messages": 6000,
+          "bytes": 1896000,
+          "rate_hz": 100.0,
+          "max_gap_ns": "10970478",
+          "first_ns": "1760000000002898504",
+          "last_ns": "1760000059992605806",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/odom",
+          "type": "nav_msgs/Odometry",
+          "messages": 3000,
+          "bytes": 2172000,
+          "rate_hz": 49.999,
+          "max_gap_ns": "20959473",
+          "first_ns": "1760000000002006153",
+          "last_ns": "1760000059982765235",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/points",
+          "type": "sensor_msgs/PointCloud2",
+          "messages": 600,
+          "bytes": 144067800,
+          "rate_hz": 10.0,
+          "max_gap_ns": "100929551",
+          "first_ns": "1760000000002193523",
+          "last_ns": "1760000059902609201",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/scan",
+          "type": "sensor_msgs/LaserScan",
+          "messages": 600,
+          "bytes": 324000,
+          "rate_hz": 10.0,
+          "max_gap_ns": "100938411",
+          "first_ns": "1760000000002343729",
+          "last_ns": "1760000059902979595",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/tf",
+          "type": "tf2_msgs/TFMessage",
+          "messages": 3000,
+          "bytes": 300000,
+          "rate_hz": 50.0,
+          "max_gap_ns": "20965406",
+          "first_ns": "1760000000002510249",
+          "last_ns": "1760000059982535702",
+          "out_of_order": 0,
+          "latched": false
+        },
+        {
+          "topic": "/tf_static",
+          "type": "tf2_msgs/TFMessage",
+          "messages": 1,
+          "bytes": 196,
+          "rate_hz": null,
+          "max_gap_ns": "0",
+          "first_ns": "1760000000005000000",
+          "last_ns": "1760000000005000000",
+          "out_of_order": 0,
+          "latched": true
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "MCAP001",
+      "recording": "recording",
+      "title": "File structure is complete",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "MCAP002",
+      "recording": "recording",
+      "title": "CRCs match",
+      "status": "pass",
+      "reason": "no CRC stored for: data_section",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "MCAP003",
+      "recording": "recording",
+      "title": "Index is present and correct",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "LIMIT001",
+      "recording": "recording",
+      "title": "Scan stayed within resource limits",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "DECODE001",
+      "recording": "recording",
+      "title": "Known payloads decode",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "REC001",
+      "recording": "recording",
+      "title": "Recording covers the expected run",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "REC002",
+      "recording": "recording",
+      "title": "No topic stops early",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "REC003",
+      "recording": "recording",
+      "title": "Recorder never stalls",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TOP001",
+      "recording": "recording",
+      "title": "Required topics are recorded",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TOP002",
+      "recording": "recording",
+      "title": "Static transforms are recorded",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TOP003",
+      "recording": "recording",
+      "title": "Advertised sensors have data",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "RATE001",
+      "recording": "recording",
+      "title": "Declared rates are met",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "GAP001",
+      "recording": "recording",
+      "title": "Declared gaps are respected",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "STALE001",
+      "recording": "recording",
+      "title": "Sensor data keeps changing",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TIME001",
+      "recording": "recording",
+      "title": "Sensor clocks agree and stay steady",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TIME002",
+      "recording": "recording",
+      "title": "Transforms keep up with scans",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TIME003",
+      "recording": "recording",
+      "title": "Sensor stamps never run backwards",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "TIME004",
+      "recording": "recording",
+      "title": "Sensor stamps are not in the future",
+      "status": "pass",
+      "reason": "",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    },
+    {
+      "id": "CLOCK001",
+      "recording": "recording",
+      "title": "Simulation keeps real time",
+      "status": "not_evaluable",
+      "reason": "no simulation clock (rosgraph_msgs/Clock) was recorded",
+      "required": false,
+      "findings": 0,
+      "suppressed": 0
+    }
+  ],
+  "findings": [],
+  "viewer": {
+    "artifact_url": null,
+    "local_commands": {
+      "foxglove": "start \"\" \"C:\\bags\\warehouse_loop_0412.mcap\"",
+      "rerun": "rerun \"C:\\bags\\warehouse_loop_0412.mcap\""
+    },
+    "rerun_timeline": "message_log_time"
+  }
+}

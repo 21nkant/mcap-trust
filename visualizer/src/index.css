@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #03060d;
+  --color-panel: #0b111d;
+  --color-line: #1c2940;
+  --color-mute: #8fa0bd;
+  --color-ink: #eaf1fc;
+  --color-cyan: #22d3ee;
+  --color-good: #10b981;
+  --color-warn: #f59e0b;
+  --color-bad: #f43f5e;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: #33476b transparent;
+    background: var(--color-bg);
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+  /* Panels grow with the window, so a 1080p capture stays readable. */
+  @media (min-width: 1280px) {
+    html {
+      font-size: clamp(16px, min(1.12vw, 2vh), 28px);
+    }
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+  canvas {
+    display: block;
+  }
+  ::selection {
+    background: #22d3ee55;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+  }
+  /* Smoked glass over the stage, with one bright edge. */
+  .hud {
+    pointer-events: auto;
+    background: linear-gradient(155deg, #0d1a2ec4, #050a14b8 60%);
+    border: 1px solid #22d3ee2b;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 #a5f3fc26, 0 18px 50px #000000a6;
+    backdrop-filter: blur(14px) saturate(1.35);
+  }
+  .badge {
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    padding: 0.35rem 1rem;
+    font-size: 1.6rem;
+    line-height: 1.15;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: 0 0 34px color-mix(in srgb, currentColor 40%, transparent), inset 0 0 18px color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  /* Text pinned to points of the 3D scene. */
+  .pin {
+    --tone: var(--color-ink);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    justify-items: center;
+    max-width: 22rem;
+    visibility: hidden;
+    font-family: var(--font-mono);
+    text-align: center;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  .pin b,
+  .pin span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pin span {
+    font-size: 0.75rem;
+    color: #b8c7e0;
+  }
+  .pin span:empty,
+  .pin b:empty {
+    display: none;
+  }
+  .pin-tag {
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+    border-radius: 5px;
+    padding: 0.15rem 0.6rem;
+    background: #050a14cc;
+    font-size: 0.8125rem;
+    color: var(--tone);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--tone) 25%, transparent);
+  }
+  .pin-note {
+    font-size: 0.75rem;
+    color: var(--tone);
+    text-shadow: 0 0 6px var(--color-bg), 0 1px 3px #000, 0 0 12px #000;
+  }
+  .pin-bare {
+    font-size: 0.875rem;
+    color: var(--tone);
+    text-shadow: 0 0 6px var(--color-bg), 0 1px 3px #000, 0 0 12px #000;
+  }
+  .pin-big {
+    max-width: 40rem;
+    font-size: clamp(1.25rem, 2.1vw, 2.5rem);
+    line-height: 1.15;
+    color: var(--tone);
+    text-shadow: 0 0 22px color-mix(in srgb, var(--tone) 65%, transparent), 0 2px 5px #000, 0 0 3px #000;
+  }
+  .pin-big span {
+    font-size: clamp(0.8rem, 0.95vw, 1.15rem);
+    font-weight: 600;
+    color: var(--color-ink);
+    text-shadow: 0 1px 4px #000, 0 0 10px #000;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #33476b;
+    border-radius: 4px;
+    background: #111b2e;
+    padding: 0.3rem 0.7rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover {
+    background: #1a2740;
+    border-color: var(--color-cyan);
+  }
+  .btn-main {
+    background: var(--color-cyan);
+    border-color: var(--color-cyan);
+    color: #04121a;
+  }
+  .btn-main:hover {
+    background: #67e8f9;
+  }
+  .chip {
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-mute);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .chip:hover {
+    color: var(--color-ink);
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+}
+
+/* Lens falloff and faint scanlines over the 3D stage. */
+.scanlines {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100dvh;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 48%, #0000 55%, #02040ad9), repeating-linear-gradient(#0000 0 3px, #0000001c 3px 4px);
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes verdict-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+/* Keeps the demo caption readable over bright reflections. */
+.scrim {
+  position: relative;
+}
+.scrim::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3rem -2rem -2rem;
+  background: linear-gradient(#03060d00, #03060dd9 55%);
+}
+.strip-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+.strip-head p {
+  margin-top: 0;
+}
+.caption {
+  text-shadow: 0 2px 14px #000, 0 0 4px #000;
+}
+.view-in {
+  animation: view-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.caption-in {
+  animation: caption-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.verdict-in {
+  transform-origin: left center;
+  animation: verdict-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.check-in {
+  animation: view-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
